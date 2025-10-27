@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Clientes y Pedidos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-link active">productos</a>
+      <a href="#" class="nav-link">soliciones</a>
+      <a href="#" class="nav-link">cominidad</a>
+      <a href="#" class="nav-link">recursos</a>
+      <a href="#" class="nav-link">precios</a>
+      <a href="#" class="nav-link">contactos</a>
+      <a href="#" class="nav-link">enlaces</a>
+    </nav>
+    <div class="auth-buttons">
+      <button class="btn-signin">iniciar secion</button>
+      <button class="btn-register">registrar</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card" id="clientes-card">
+      <h2>Clientes</h2>
+      <form id="cliente-form">
+        <label for="nombre-cliente">Nombre</label>
+        <input type="text" id="nombre-cliente" required>
+        <label for="ci-cliente">CI</label>
+        <input type="number" id="ci-cliente" required>
+        <div class="button-group">
+          <button type="submit" class="btn primary" id="btn-agregar-cliente">Agregar</button>
+          <button type="button" class="btn danger" id="btn-cancelar-cliente" style="display: none;">Cancelar</button>
+          <input type="hidden" id="editing-ci">
+        </div>
+      </form>
+      <hr style="margin: 20px 0;">
+      <h3>Lista de Clientes</h3>
+      <div class="table-container-clientes">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>CI</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="clientes-lista"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="pedidos-card">
+      <h2>Pedidos</h2>
+      <form id="pedido-form">
+        <label for="producto-pedido">Producto</label>
+        <input type="text" id="producto-pedido" value="" required>
+        <button type="submit" class="btn primary small-btn">Agregar</button>
+        <label for="cantidad-pedido">Cantidad</label>
+        <input type="number" id="cantidad-pedido" value="" min="1" required>
+        <label for="cliente-select">Cliente</label>
+        <select id="cliente-select" required></select>
+      </form>
+    </div>
+  </div>
+
+  <section class="reviews-section">
+    <h2 class="section-title">Últimas reseñas</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <h3 class="review-title"> reseña 1</h3>
+        <p class="review-body">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti perspiciatis consectetur sit earum minima quam suscipit iusto laboriosam qui ab distinctio natus reprehenderit quaerat, vero ea. Magni a temporibus aperiam!</p>
+        <div class="reviewer">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Reviewer" class="reviewer-img"/>
+          <div class="reviewer-info">
+            <span class="reviewer-name">maria casa</span>
+            <span class="review-date">fecha 25/10/2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="far fa-star"></i>
+        </div>
+        <h3 class="review-title">reseña 2</h3>
+        <p class="review-body">Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur tenetur suscipit qui quis. Magnam voluptates nobis exercitationem vel eum maiores quis natus iste illo repellat. Illo nemo est fugit nam.</p>
+        <div class="reviewer">
+          <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Reviewer" class="reviewer-img"/>
+          <div class="reviewer-info">
+            <span class="reviewer-name">leticia copa</span>
+            <span class="review-date">fecha 06/12/2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <h3 class="review-title">reseña 3</h3>
+        <p class="review-body">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est reprehenderit, ipsa nihil modi maxime doloremque quia nam ipsam eius? Corrupti beatae cupiditate nesciunt ipsa suscipit aut ipsum. Dolor, atque obcaecati!</p>
+        <div class="reviewer">
+          <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Reviewer" class="reviewer-img"/>
+          <div class="reviewer-info">
+            <span class="reviewer-name">karen avalos</span>
+            <span class="review-date">fecha 26/04/2023</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="card">
+      <section>
+        <img width="350" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaAD02Jr56dfND_wrt6OfmdK5sNGxZSwrpMw&s" alt="">
+      </section>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Cliente</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="pedidos-lista"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="content-section">
+    <div class="section-header">
+      <h1>CATALOGO DE PRODUCTOS</h1>
+      <p class="subheader">Nuestros productos</p>
+    </div>
+    <div class="card-container">
+      <div class="card">
+        <div class="card-content">
+          <div class="image-placeholder"></div>
+          <div class="text-content">
+            <h2>MESA</h2>
+            <p>Body text for whatever you'd like to say. Add main takeaway points, quotes, anecdotes, or even a very very short story.</p>
+            <button class="card-button">RESERVAR</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <div class="image-placeholder"></div>
+          <div class="text-content">
+            <h2>SILLA</h2>
+            <p>Body text for whatever you'd like to say. Add main takeaway points, quotes, anecdotes, or even a very very short story.</p>
+            <button class="card-button">RESERVAR</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <div class="image-placeholder"></div>
+          <div class="text-content">
+            <h2>GABETERO</h2>
+            <p>Body text for whatever you'd like to say. Add main takeaway points, quotes, anecdotes, or even a very very short story.</p>
+            <button class="card-button">RESERVAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer">
+    <div class="footer-grid">
+      <div class="footer-column brand-column">
+        <div class="footer-logo">NUSTRAS REDES SOCIALES</div>
+        <div class="social-links">
+          <a href="#" class="social-icon">F </a>
+          <a href="#" class="social-icon"> I</a>
+          <a href="#" class="social-icon">[Play]</a>
+          <a href="#" class="social-icon">T</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4 class="column-title">CASOS DE USO</h4>
+        <ul class="footer-links">
+          <li><a href="#">Diseño de interfaz de usuario</a></li>
+          <li><a href="#">Diseño UX</a></li>
+          <li><a href="#">Estructura alámbrica</a></li>
+          <li><a href="#">Diagramación</a></li>
+          <li><a href="#">Reunión creativa</a></li>
+          <li><a href="#">Pizarra en línea</a></li>
+          <li><a href="#">Colaboración en equipo</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 class="column-title">Explorar</h4>
+        <ul class="footer-links">
+          <li><a href="#">Diseño</a></li>
+          <li><a href="#">Prototipado</a></li>
+          <li><a href="#">Características de desarrollo</a></li>
+          <li><a href="#">Sistemas de diseño</a></li>
+          <li><a href="#">Funciones de colaboración</a></li>
+          <li><a href="#">Proceso de diseño</a></li>
+          <li><a href="#">Soy un higo.</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 class="column-title">Recursos</h4>
+        <ul class="footer-links">
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Mejores prácticas</a></li>
+          <li><a href="#">Bandera</a></li>
+          <li><a href="#">Rueda de colores</a></li>
+          <li><a href="#">Apoyo</a></li>
+          <li><a href="#">Desarrolladores</a></li>
+          <li><a href="#">Biblioteca de recursos</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
